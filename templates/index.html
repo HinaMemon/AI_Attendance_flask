@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Attendance System</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background: #f4f4f4; }
+        h1 { color: #333; }
+        .video-container { margin-top: 20px; }
+        img { border: 4px solid #333; border-radius: 10px; }
+        table { margin: 20px auto; border-collapse: collapse; width: 60%; }
+        th, td { border: 1px solid #333; padding: 10px; text-align: center; }
+        th { background: #333; color: white; }
+        td.present { color: green; font-weight: bold; }
+        td.absent { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>📸 Smart Attendance System</h1>
+
+    <div class="video-container">
+        <img src="{{ url_for('video_feed') }}" width="640" height="480">
+    </div>
+
+    <h2>Attendance Record</h2>
+    <table>
+        <tr>
+            <th>Student</th>
+            <th>Status</th>
+            <th>Time</th>
+        </tr>
+        {% for student, info in attendance.items() %}
+        <tr>
+            <td>{{ student }}</td>
+            <td class="{{ 'present' if info['status']=='Present' else 'absent' }}">
+                {{ info['status'] }}
+            </td>
+            <td>{{ info['time'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
