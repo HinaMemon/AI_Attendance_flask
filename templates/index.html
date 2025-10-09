@@ -1,43 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Smart Attendance System</title>
-    <style>
-        body { font-family: Arial, sans-serif; text-align: center; background: #f4f4f4; }
-        h1 { color: #333; }
-        .video-container { margin-top: 20px; }
-        img { border: 4px solid #333; border-radius: 10px; }
-        table { margin: 20px auto; border-collapse: collapse; width: 60%; }
-        th, td { border: 1px solid #333; padding: 10px; text-align: center; }
-        th { background: #333; color: white; }
-        td.present { color: green; font-weight: bold; }
-        td.absent { color: red; font-weight: bold; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-Based Attendance System</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      color: #00d4ff;
+      letter-spacing: 1px;
+    }
+    p {
+      font-size: 1.2rem;
+      color: #bbb;
+      margin-bottom: 40px;
+    }
+    .button {
+      background: #00d4ff;
+      border: none;
+      padding: 15px 40px;
+      border-radius: 50px;
+      color: #fff;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+    .button:hover {
+      background: #00bcd4;
+      transform: scale(1.05);
+    }
+    .video-box {
+      margin-top: 40px;
+    }
+    img {
+      border: 3px solid #00d4ff;
+      border-radius: 15px;
+      width: 640px;
+      height: 480px;
+    }
+  </style>
 </head>
 <body>
-    <h1>📸 Smart Attendance System</h1>
+  <h1>AI-Based Attendance System</h1>
+  <p>Face Recognition | Flask | OpenCV | Python</p>
 
-    <div class="video-container">
-        <img src="{{ url_for('video_feed') }}" width="640" height="480">
-    </div>
+  <form action="/start" method="get">
+    <button class="button">Start Attendance</button>
+  </form>
 
-    <h2>Attendance Record</h2>
-    <table>
-        <tr>
-            <th>Student</th>
-            <th>Status</th>
-            <th>Time</th>
-        </tr>
-        {% for student, info in attendance.items() %}
-        <tr>
-            <td>{{ student }}</td>
-            <td class="{{ 'present' if info['status']=='Present' else 'absent' }}">
-                {{ info['status'] }}
-            </td>
-            <td>{{ info['time'] }}</td>
-        </tr>
-        {% endfor %}
-    </table>
+  <div class="video-box">
+    <img src="{{ url_for('video_feed') }}" alt="Video Stream">
+  </div>
 </body>
 </html>
+
+
+
