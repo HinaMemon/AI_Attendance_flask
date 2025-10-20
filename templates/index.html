@@ -1,66 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI-Based Attendance System</title>
-  <style>
-    body {
-      background: linear-gradient(135deg, #1a1a2e, #16213e);
-      color: #fff;
-      font-family: 'Poppins', sans-serif;
-      text-align: center;
-      padding: 50px;
-    }
-    h1 {
-      font-size: 2.8rem;
-      margin-bottom: 10px;
-      color: #00d4ff;
-      letter-spacing: 1px;
-    }
-    p {
-      font-size: 1.2rem;
-      color: #bbb;
-      margin-bottom: 40px;
-    }
-    .button {
-      background: #00d4ff;
-      border: none;
-      padding: 15px 40px;
-      border-radius: 50px;
-      color: #fff;
-      font-size: 1.3rem;
-      cursor: pointer;
-      transition: 0.3s ease;
-    }
-    .button:hover {
-      background: #00bcd4;
-      transform: scale(1.05);
-    }
-    .video-box {
-      margin-top: 40px;
-    }
-    img {
-      border: 3px solid #00d4ff;
-      border-radius: 15px;
-      width: 640px;
-      height: 480px;
-    }
-  </style>
+    <title>Face Attendance Dashboard</title>
 </head>
-<body>
-  <h1>AI-Based Attendance System</h1>
-  <p>Face Recognition | Flask | OpenCV | Python</p>
-
-  <form action="/start" method="get">
-    <button class="button">Start Attendance</button>
-  </form>
-
-  <div class="video-box">
-    <img src="{{ url_for('video_feed') }}" alt="Video Stream">
-  </div>
+<body style="text-align:center;">
+    <h1>Face Attendance System</h1>
+    <a href="/register"><button>Register Face</button></a>
+    <a href="/attendance"><button>Take Attendance</button></a>
 </body>
 </html>
-
-
-
